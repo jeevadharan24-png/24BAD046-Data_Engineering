@@ -87,6 +87,17 @@ SELECT
 FROM ranked_dishes
 WHERE dish_rank <= 2
 ORDER BY restaurant, dish_rank;
+-- Q6: Daily revenue and running total
+SELECT
+    order_ts::date AS day,
+    SUM(order_amount) AS revenue,
+    SUM(SUM(order_amount)) OVER (
+        ORDER BY order_ts::date
+    ) AS running_revenue
+FROM order_totals
+WHERE status = 'DELIVERED'
+GROUP BY order_ts::date
+ORDER BY day;
 -- Q7 Day-over-day change in order count (LAG)
 WITH daily_orders AS (
     SELECT
@@ -149,7 +160,6 @@ WHERE ot.status = 'DELIVERED'
 AND ot.order_amount > 2 * ca.avg_order_amount
 ORDER BY ot.order_amount DESC;
 -- Q10 Revenue by city and cuisine with subtotals (ROLLUP)
--- Q10: Revenue by city and cuisine using ROLLUP
 SELECT
     r.city,
     r.cuisine,
