@@ -1,7 +1,7 @@
 
 -- 24ADI008 Lab 1 - Exercise 2: My Answers
--- Name:
--- Roll Number:
+-- Name:jeevadharan G
+-- Roll Number:24BAD046
 
 -- Q1 Revenue per restaurant (delivered orders only), highest first
 
