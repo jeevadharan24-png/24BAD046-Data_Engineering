@@ -31,7 +31,7 @@ ORDER BY delivered_orders DESC;
 
 SELECT
     d.dish_id,
-    d.name AS dish_name
+    d.dish_name AS dish_name
 FROM dishes d
 LEFT JOIN order_items oi
     ON d.dish_id = oi.dish_id
@@ -57,17 +57,17 @@ GROUP BY segment
 ORDER BY avg_order_value DESC;
 
 -- Q5 Top 2 dishes by quantity sold within each restaurant (RANK window)
-    WITH dish_sales AS (
+WITH dish_sales AS (
     SELECT
         r.name AS restaurant,
-        d.name AS dish_name,
-        SUM(oi.quantity) AS qty_sold
+        d.dish_name AS dish_name,
+        SUM(oi.qty) AS qty_sold
     FROM order_items oi
     JOIN dishes d
         ON oi.dish_id = d.dish_id
     JOIN restaurants r
         ON d.restaurant_id = r.restaurant_id
-    GROUP BY r.name, d.name
+    GROUP BY r.name, d.dish_name
 ),
 ranked_dishes AS (
     SELECT
